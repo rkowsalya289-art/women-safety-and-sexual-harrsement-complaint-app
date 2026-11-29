@@ -694,5 +694,45 @@ function logoutUser() {
 }
 </script>
 <!-- END USER DASHBOARD -->
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" style="padding:25px; margin:20px; background:#f3e8ff; border-radius:12px;">
+  <h2>Admin Login</h2>
+  <p>Authorized Admin Only</p>
+
+  <input id="adminUsername" type="text"
+    placeholder="Enter Admin Username"
+    style="padding:12px;width:90%;margin:6px 0;">
+
+  <input id="adminPassword" type="password"
+    placeholder="Enter Admin Password"
+    style="padding:12px;width:90%;margin:6px 0;">
+
+  <br><br>
+
+  <button onclick="adminLogin()"
+    style="padding:12px 25px;background:#702b91;color:white;border:0;border-radius:6px;">
+    Admin Login
+  </button>
+
+  <p id="adminLoginResult"></p>
+</section>
+
+<script>
+function adminLogin() {
+  const username = document.getElementById("adminUsername").value;
+  const password = document.getElementById("adminPassword").value;
+
+  if (username === "admin" && password === "Admin123") {
+    document.getElementById("admin-status").style.display = "block";
+    document.getElementById("adminLoginResult").textContent =
+      "Admin Login Successful!";
+    document.getElementById("admin-status").scrollIntoView({behavior:"smooth"});
+  } else {
+    document.getElementById("adminLoginResult").textContent =
+      "Invalid Admin Username or Password.";
+  }
+}
+</script>
+<!-- END ADMIN LOGIN -->
 </body>
 </html>
