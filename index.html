@@ -274,6 +274,7 @@ footer{background:#64143e;color:white;text-align:center;padding:25px}
 
 <section id="education">
 <h2>5. Education and Scholarship Opportunities</h2>
+
 <div class="container">
 <div class="card">
 <h3>National Scholarship Portal</h3>
@@ -406,14 +407,111 @@ document.getElementById("complaintResult").textContent=
 ". This is not an official complaint and has not been transmitted.";
 }
 
-function checkEligibility(event){
-event.preventDefault();
-const state=document.getElementById("eligibleState").value;
-const age=document.getElementById("ageGroup").value;
-const purpose=document.getElementById("purpose").value;
-document.getElementById("eligibilityResult").textContent=
-"Your selections: "+state+", "+age+", "+purpose+
-". Check official scheme conditions, income limits and documents at myscheme.gov.in. This demo does not determine official eligibility.";
+ function checkEligibility(event) {
+    event.preventDefault();
+
+    const state = document.getElementById("eligibleState").value;
+    const age = document.getElementById("ageGroup").value;
+    const purpose = document.getElementById("purpose").value;
+
+    let schemes = [];
+
+    const myScheme = {
+        name: "MyScheme Portal",
+        info: "Explore central and state government schemes based on your details.",
+        link: "https://www.myscheme.gov.in/"
+    };
+
+    if (purpose === "Education") {
+        schemes = [
+            {
+                name: "Education and Scholarship Schemes",
+                info: "Explore educational scholarships and financial support.",
+                link: "https://scholarships.gov.in/"
+            },
+            myScheme
+        ];
+    } 
+    else if (purpose === "Employment") {
+        schemes = [
+            {
+                name: "National Rural Livelihood Mission",
+                info: "Explore livelihood and self-help group opportunities.",
+                link: "https://nrlm.gov.in/"
+            },
+            myScheme
+        ];
+    } 
+    else if (purpose === "Business") {
+        schemes = [
+            {
+                name: "Stand-Up India",
+                info: "Explore financial support for eligible women entrepreneurs.",
+                link: "https://www.standupmitra.in/"
+            },
+            {
+                name: "Self Help Groups",
+                info: "Explore women's group-based livelihood opportunities.",
+                link: "https://nrlm.gov.in/"
+            },
+            myScheme
+        ];
+    } 
+    else if (purpose === "Financial Assistance") {
+        schemes = [
+            {
+                name: "Pradhan Mantri Ujjwala Yojana",
+                info: "Explore LPG connection support for eligible women.",
+                link: "https://www.pmuy.gov.in/"
+            },
+            myScheme
+        ];
+    } 
+    else if (purpose === "Health and Welfare") {
+        schemes = [
+            {
+                name: "Pradhan Mantri Matru Vandana Yojana",
+                info: "Explore maternity benefit support for eligible women.",
+                link: "https://pmmvy.wcd.gov.in/"
+            },
+            myScheme
+        ];
+    } 
+    else if (purpose === "Safety and Protection") {
+        schemes = [
+            {
+                name: "Women and Child Development",
+                info: "Explore women's welfare and protection services.",
+                link: "https://wcd.gov.in/"
+            },
+            {
+                name: "Women Helpline",
+                info: "For immediate emergency assistance in India, call 112.",
+                link: "https://112.gov.in/"
+            },
+            myScheme
+        ];
+    }
+
+    const result = document.getElementById("eligibilityResult");
+
+    result.innerHTML = `
+        <h3>Scheme Recommendations</h3>
+        <p><strong>State:</strong> ${state}</p>
+        <p><strong>Age Group:</strong> ${age}</p>
+        <p><strong>Purpose:</strong> ${purpose}</p>
+        <h4>Suggested Government Schemes:</h4>
+        ${schemes.map(scheme => `
+            <div class="card">
+                <h3>${scheme.name}</h3>
+                <p>${scheme.info}</p>
+                <a class="btn" href="${scheme.link}" target="_blank" rel="noopener">
+                    View Official Information
+                </a>
+            </div>
+        `).join("")}
+        <p><strong>Important:</strong> These are preliminary suggestions, not confirmed eligibility. Check official eligibility rules, income limits and required documents before applying.</p>
+    `;
 }
 
 function getHelp(){
